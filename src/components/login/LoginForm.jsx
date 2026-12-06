@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
-  KeyRound,
   User,
   Lock,
   Eye,
@@ -15,6 +14,7 @@ import {
   ShieldCheck,
   GraduationCap,
   Briefcase,
+  X,
 } from "lucide-react";
 import { loginAction } from "@/actions/auth.actions";
 
@@ -47,7 +47,16 @@ export default function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+  useEffect(() => {
+    if (!errorMsg && !successMsg) return;
 
+    const timer = setTimeout(() => {
+      setErrorMsg("");
+      setSuccessMsg("");
+    }, 4000); // Notifikasi hilang otomatis setelah 4 detik (4000 ms)
+
+    return () => clearTimeout(timer);
+  }, [errorMsg, successMsg]);
   async function handleSubmit(e) {
     e.preventDefault();
     setErrorMsg("");
@@ -74,8 +83,10 @@ export default function LoginForm() {
     setSuccessMsg(
       "Login berhasil! Mengalihkan ke dashboard sesuai peran Anda...",
     );
-    router.push("/");
-    router.refresh();
+    setTimeout(() => {
+      router.push("/");
+      router.refresh();
+    }, 1500);
   }
 
   function applyDemo(demo) {
@@ -86,16 +97,65 @@ export default function LoginForm() {
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-canvas">
+      {/* Floating Toast Notifikasi Login (Kanan Atas) */}
+      {(errorMsg || successMsg) && (
+        <div
+          role={errorMsg ? "alert" : "status"}
+          aria-live="polite"
+          className={`fixed top-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] sm:w-auto bg-white border rounded-xl p-4 shadow-lg flex items-start gap-3 transition-all duration-300 ${
+            errorMsg
+              ? "border-red-200 border-l-4 border-l-red-600"
+              : "border-green-200 border-l-4 border-l-green-600"
+          }`}
+        >
+          <div
+            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+              errorMsg ? "bg-red-50 text-red-600" : "bg-green-50 text-green-600"
+            }`}
+          >
+            {errorMsg ? (
+              <AlertCircle className="w-5 h-5" />
+            ) : (
+              <CheckCircle2 className="w-5 h-5" />
+            )}
+          </div>
+
+          <div className="flex-1 pr-1">
+            <p
+              className={`text-xs font-bold ${
+                errorMsg ? "text-red-800" : "text-green-800"
+              }`}
+            >
+              {errorMsg ? "Autentikasi Gagal" : "Autentikasi Berhasil"}
+            </p>
+            <p className="text-xs text-ink-secondary mt-0.5 leading-relaxed">
+              {errorMsg || successMsg}
+            </p>
+          </div>
+
+          {errorMsg && (
+            <button
+              type="button"
+              onClick={() => setErrorMsg("")}
+              className="p-1 rounded-lg text-slate-400 hover:text-ink-primary hover:bg-slate-100 transition-colors"
+              aria-label="Tutup pesan kesalahan"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Kolom Kiri: Identitas Sistem & Kampus */}
       <div className="bg-brand-dark text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
         <div className="relative z-10">
           <div className="inline-flex items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15">
-            <div className="w-11 h-11 rounded-full bg-white p-1 flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-11 h-11 rounded-full bg-white overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
               <Image
                 src="/images/logo-unkriswina.png"
                 alt="Logo Unkriswina Sumba"
-                width={40}
-                height={40}
+                width={44}
+                height={44}
                 priority
                 className="w-full h-full object-cover rounded-full"
               />
@@ -169,26 +229,6 @@ export default function LoginForm() {
               Silakan masuk menggunakan username dan password akun kampus Anda.
             </p>
           </div>
-
-          {errorMsg && (
-            <div
-              role="alert"
-              className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2.5"
-            >
-              <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-              <span>{errorMsg}</span>
-            </div>
-          )}
-
-          {successMsg && (
-            <div
-              role="status"
-              className="mb-5 p-3.5 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm flex items-start gap-2.5"
-            >
-              <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-              <span>{successMsg}</span>
-            </div>
-          )}
 
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             <div>
