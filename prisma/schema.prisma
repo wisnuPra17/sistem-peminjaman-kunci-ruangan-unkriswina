@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum PeranPengguna {
+  MAHASISWA
+  DOSEN
+}
+
+enum StatusRuangan {
+  TERSEDIA
+  DIPINJAM
+  TIDAK_TERSEDIA
+}
+
+enum StatusPeminjaman {
+  DIAJUKAN
+  DISETUJUI
+  DITOLAK
+  DIPINJAM
+  DIKEMBALIKAN
+}
+
+enum KondisiKunci {
+  BAIK
+  RUSAK
+  HILANG
+}
+
+// Tabel 6.1: Entitas pengguna (Mahasiswa & Dosen)
+model Pengguna {
+  id_pengguna Int           @id @default(autoincrement())
+  nama        String        @db.VarChar(120)
+  email       String        @unique @db.VarChar(120)
+  username    String        @unique @db.VarChar(60)
+  password    String        @db.VarChar(255)
+  no_hp       String        @db.VarChar(25)
+  peran       PeranPengguna @default(MAHASISWA)
+  created_at  DateTime      @default(now())
+
+  peminjaman Peminjaman[]
+
+  @@map("pengguna")
+}
+
+// Tabel 6.1 & AD-06: Entitas admin (Petugas/Security) pada tabel terpisah
+model Admin {
+  id_admin   Int      @id @default(autoincrement())
+  nama       String   @db.VarChar(120)
+  email      String   @unique @db.VarChar(120)
+  username   String   @unique @db.VarChar(60)
+  password   String   @db.VarChar(255)
+  created_at DateTime @default(now())
+
+  peminjaman Peminjaman[]
+
+  @@map("admin")
+}
+
+// Tabel 6.1: Entitas kunci_ruangan (ketersediaan kunci direpresentasikan status_ruangan)
+model KunciRuangan {
+  id_ruangan     Int           @id @default(autoincrement())
+  kode_ruangan   String        @unique @db.VarChar(30)
+  nama_ruangan   String        @db.VarChar(120)
+  gedung         String        @db.VarChar(100)
+  status_ruangan StatusRuangan @default(TERSEDIA)
+  keterangan     String        @db.Text
+
+  peminjaman Peminjaman[]
+
+  @@map("kunci_ruangan")
+}
+
+// Tabel 6.1 & AD-08: Entitas peminjaman (mencakup pengajuan, penyerahan, dan pengembalian)
+model Peminjaman {
+  id_peminjaman        Int              @id @default(autoincrement())
+  kode_peminjaman      String           @unique @db.VarChar(30)
+  id_pengguna          Int
+  id_ruangan           Int
+  id_admin             Int?
+  tanggal_peminjaman   DateTime
+  waktu_peminjaman     String           @db.VarChar(10)
+  rencana_pengembalian DateTime
+  waktu_penyerahan     DateTime?
+  waktu_pengembalian   DateTime?
+  tujuan_peminjaman    String           @db.Text
+  status_peminjaman    StatusPeminjaman @default(DIAJUKAN)
+  alasan_penolakan     String?          @db.Text
+  kondisi_kunci        KondisiKunci?
+  keterlambatan_menit  Int              @default(0)
+  catatan_pengembalian String?          @db.Text
+  created_at           DateTime         @default(now())
+
+  pengguna Pengguna     @relation(fields: [id_pengguna], references: [id_pengguna], onDelete: Restrict)
+  ruangan  KunciRuangan @relation(fields: [id_ruangan], references: [id_ruangan], onDelete: Restrict)
+  admin    Admin?       @relation(fields: [id_admin], references: [id_admin], onDelete: SetNull)
+
+  @@index([id_pengguna])
+  @@index([id_ruangan])
+  @@index([id_admin])
+  @@index([status_peminjaman])
+  @@map("peminjaman")
+}

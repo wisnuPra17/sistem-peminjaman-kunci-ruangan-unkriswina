@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Identitas Warna Utama (Ungu) - Format RGB */
+  --color-brand-primary: 109 40 217;
+  /* #6D28D9 */
+  --color-brand-dark: 76 29 149;
+  /* #4C1D95 */
+  --color-brand-secondary: 139 92 246;
+  /* #8B5CF6 */
+  --color-brand-light: 243 232 255;
+  /* #F3E8FF */
+  --color-brand-surface: 250 247 255;
+  /* #FAF7FF */
+
+  /* Latar Belakang & Teks */
+  --color-canvas: 248 250 252;
+  /* #F8FAFC */
+  --color-ink-primary: 30 41 59;
+  /* #1E293B */
+  --color-ink-secondary: 100 116 139;
+  /* #64748B */
+
+  /* Warna Status Transaksi & Kunci */
+  --color-status-success: 22 163 74;
+  /* #16A34A */
+  --color-status-warning: 245 158 11;
+  /* #F59E0B */
+  --color-status-danger: 220 38 38;
+  /* #DC2626 */
+}
+
+body {
+  background-color: rgb(var(--color-canvas));
+  color: rgb(var(--color-ink-primary));
+}

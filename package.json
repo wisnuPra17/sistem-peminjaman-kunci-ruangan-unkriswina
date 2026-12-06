@@ -1,0 +1,33 @@
+{
+  "name": "sistem-peminjaman-kunci-unkriswina-sumba",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistem Peminjaman Kunci Ruangan Kampus - Universitas Kristen Wira Wacana Sumba (Next.js App Router + Prisma + MySQL)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev --name init",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.4.1",
+    "bcryptjs": "^2.4.3",
+    "lucide-react": "^0.475.0",
+    "next": "^15.2.0",
+    "next-auth": "^5.0.0-beta.25",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.3",
+    "prisma": "^6.4.1",
+    "tailwindcss": "^3.4.17",
+    "vitest": "^3.0.7"
+  }
+}

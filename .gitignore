@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+# Next.js build output
+.next/
+out/
+build/
+# Environment variables
+.env
+.env*.local
+# Log dan sistem operasi
+npm-debug.log*
+.DS_Store
