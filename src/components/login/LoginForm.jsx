@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
   KeyRound,
@@ -15,71 +15,73 @@ import {
   ShieldCheck,
   GraduationCap,
   Briefcase,
-} from 'lucide-react';
-import { loginAction } from '@/actions/auth.actions';
+} from "lucide-react";
+import { loginAction } from "@/actions/auth.actions";
 
 const DEMO_ACCOUNTS = [
   {
-    role: 'Mahasiswa',
-    username: 'umbu.mhs',
-    password: '123456',
+    role: "Mahasiswa",
+    username: "umbu.mhs",
+    password: "123456",
     icon: GraduationCap,
   },
   {
-    role: 'Dosen',
-    username: 'yulius.dosen',
-    password: '123456',
+    role: "Dosen",
+    username: "yulius.dosen",
+    password: "123456",
     icon: Briefcase,
   },
   {
-    role: 'Petugas / Admin',
-    username: 'lukas.admin',
-    password: '123456',
+    role: "Petugas / Admin",
+    username: "lukas.admin",
+    password: "123456",
     icon: ShieldCheck,
   },
 ];
 
 export default function LoginForm() {
   const router = useRouter();
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
-  const [successMsg, setSuccessMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setErrorMsg('');
-    setSuccessMsg('');
+    setErrorMsg("");
+    setSuccessMsg("");
 
     if (!username.trim() || !password.trim()) {
-      setErrorMsg('Username dan password wajib diisi sebelum melanjutkan.');
+      setErrorMsg("Username dan password wajib diisi sebelum melanjutkan.");
       return;
     }
 
     setLoading(true);
     const formData = new FormData();
-    formData.append('username', username);
-    formData.append('password', password);
+    formData.append("username", username);
+    formData.append("password", password);
 
     const res = await loginAction(formData);
     setLoading(false);
 
     if (!res.success) {
-      setErrorMsg(res.message || 'Username atau password tidak valid.');
+      setErrorMsg(res.message || "Username atau password tidak valid.");
       return;
     }
 
-    setSuccessMsg('Login berhasil! Mengalihkan ke dashboard sesuai peran Anda...');
-    router.push('/');
+    setSuccessMsg(
+      "Login berhasil! Mengalihkan ke dashboard sesuai peran Anda...",
+    );
+    router.push("/");
     router.refresh();
   }
 
   function applyDemo(demo) {
     setUsername(demo.username);
     setPassword(demo.password);
-    setErrorMsg('');
+    setErrorMsg("");
   }
 
   return (
@@ -139,7 +141,17 @@ export default function LoginForm() {
         </div>
 
         <p className="text-xs text-purple-200/70 relative z-10">
-          © 2026 Program Studi Teknik Informatika — UNKRISWINA Sumba
+          Copyright © 2026{" "}
+          <a
+            href="https://www.instagram.com/tif_unkriswina/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-purple-200/90 hover:text-purple-100 underline"
+          >
+            Program Studi Teknik Informatika
+          </a>{" "}
+          <br />
+          Universitas Kristen Wira Wacana Sumba
         </p>
       </div>
 
