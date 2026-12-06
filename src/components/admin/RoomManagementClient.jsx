@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   Plus,
   Pencil,
+  Trash2,
   Search,
   X,
   KeyRound,
@@ -16,7 +17,11 @@ import {
   AlertCircle,
   Info,
 } from "lucide-react";
-import { createRoomAction, updateRoomAction } from "@/actions/room.actions";
+import {
+  createRoomAction,
+  updateRoomAction,
+  deleteRoomAction,
+} from "@/actions/room.actions";
 import StatusBadge from "@/components/ui/StatusBadge";
 import ToastAlert from "@/components/ui/ToastAlert";
 
@@ -39,6 +44,7 @@ export default function RoomManagementClient({ rooms = [] }) {
   const [modalError, setModalError] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
@@ -144,6 +150,27 @@ export default function RoomManagementClient({ rooms = [] }) {
     router.refresh();
   }
 
+  async function handleConfirmDelete() {
+    if (!deleteTarget) return;
+    setLoading(true);
+    setFeedback(null);
+
+    const res = await deleteRoomAction(deleteTarget.id_ruangan);
+    setLoading(false);
+    setDeleteTarget(null);
+
+    if (!res.success) {
+      setFeedback({
+        type: "error",
+        message: res.message || "Gagal menghapus data ruangan.",
+      });
+      return;
+    }
+
+    setFeedback({ type: "success", message: res.message });
+    router.refresh();
+  }
+
   const tanggalDibuat = editing ? formatTanggal(editing.created_at) : null;
 
   return (
@@ -237,7 +264,7 @@ export default function RoomManagementClient({ rooms = [] }) {
                     <td className="py-3.5 px-4 text-xs text-ink-secondary max-w-xs truncate">
                       {room.keterangan}
                     </td>
-                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-right space-x-2 whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => openEdit(room)}
@@ -245,6 +272,14 @@ export default function RoomManagementClient({ rooms = [] }) {
                       >
                         <Pencil className="w-3.5 h-3.5" />
                         <span>Edit Data</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(room)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Hapus</span>
                       </button>
                     </td>
                   </tr>
@@ -482,6 +517,53 @@ export default function RoomManagementClient({ rooms = [] }) {
                 </div>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Dialog Konfirmasi Hapus Ruangan & Kunci */}
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]">
+          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+            <h4 className="text-base font-bold text-ink-primary">
+              Konfirmasi Penghapusan Ruangan
+            </h4>
+            <p className="text-xs text-ink-secondary mt-2 leading-relaxed">
+              Apakah Anda yakin ingin menghapus data ruangan{" "}
+              <strong>
+                {deleteTarget.nama_ruangan} ({deleteTarget.kode_ruangan})
+              </strong>{" "}
+              di {deleteTarget.gedung}? Tindakan ini tidak dapat dibatalkan.
+            </p>
+
+            {deleteTarget.status_ruangan === "DIPINJAM" && (
+              <div className="mt-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <span>
+                  Kunci ruangan ini sedang berstatus <strong>Dipinjam</strong>.
+                  Selesaikan proses pengembalian kunci terlebih dahulu sebelum
+                  menghapus data.
+                </span>
+              </div>
+            )}
+
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-ink-primary hover:bg-slate-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={loading || deleteTarget.status_ruangan === "DIPINJAM"}
+                onClick={handleConfirmDelete}
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
+              >
+                {loading ? "Menghapus..." : "Ya, Hapus Ruangan"}
+              </button>
+            </div>
           </div>
         </div>
       )}
