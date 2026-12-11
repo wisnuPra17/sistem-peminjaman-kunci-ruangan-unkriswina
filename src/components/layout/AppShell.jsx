@@ -40,7 +40,6 @@ const ADMIN_MENU = [
   { href: '/admin/penyerahan', label: 'Penyerahan Kunci', icon: HandHelping },
   { href: '/admin/pengembalian', label: 'Pengembalian Kunci', icon: Undo2 },
   { href: '/admin/riwayat', label: 'Riwayat Peminjaman', icon: History },
-  { href: '/admin/laporan', label: 'Laporan Transaksi', icon: FileBarChart2 },
 ];
 
 export default function AppShell({ user, children }) {

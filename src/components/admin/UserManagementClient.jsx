@@ -102,7 +102,8 @@ export default function UserManagementClient({ accounts = [] }) {
     });
     setModalOpen(true);
   }
-
+  /*
+  Fungsi handleResetEdit() lama
   function handleResetEdit() {
     if (!editing) return;
     setModalError("");
@@ -114,6 +115,18 @@ export default function UserManagementClient({ accounts = [] }) {
       no_hp: !editing.no_hp || editing.no_hp === "-" ? "" : editing.no_hp,
       peran: editing.peran || "MAHASISWA",
     });
+  }*/
+  function handleResetEdit() {
+    setModalError("");
+    setShowPassword(false);
+    setForm((prev) => ({
+      ...prev,
+      nama: "",
+      email: "",
+      username: "",
+      password: "",
+      no_hp: "",
+    }));
   }
 
   async function handleSave(e) {

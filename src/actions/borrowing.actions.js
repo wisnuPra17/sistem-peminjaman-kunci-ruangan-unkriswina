@@ -163,7 +163,6 @@ export async function kembalikanKunciAction(payload) {
     revalidatePath('/admin/pengembalian');
     revalidatePath('/admin/ruangan');
     revalidatePath('/admin/riwayat');
-    revalidatePath('/admin/laporan');
     revalidatePath('/admin/dashboard');
     revalidatePath('/ruangan');
     revalidatePath('/peminjaman/status');

@@ -95,6 +95,8 @@ export default function RoomManagementClient({ rooms = [] }) {
     setModalOpen(true);
   }
 
+  /*
+  Fungsi handleResetEdit() lama
   function handleResetEdit() {
     if (!editing) return;
     setModalError("");
@@ -106,7 +108,17 @@ export default function RoomManagementClient({ rooms = [] }) {
       keterangan: editing.keterangan || "",
     });
   }
-
+*/
+function handleResetEdit() {
+  setModalError("");
+  setForm((prev) => ({
+    ...prev,
+    kode_ruangan: "",
+    nama_ruangan: "",
+    gedung: "",
+    keterangan: "",
+  }));
+}
   async function handleSubmit(e) {
     e.preventDefault();
     setModalError("");

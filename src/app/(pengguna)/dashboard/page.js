@@ -15,6 +15,7 @@ import StatCard from '@/components/ui/StatCard';
 import StatusBadge from '@/components/ui/StatusBadge';
 import { formatTanggal, labelPeran } from '@/lib/utils';
 
+export const dynamic = "force-dynamic";
 export default async function PenggunaDashboardPage() {
   const session = await auth();
   const userId = Number(session?.user?.numericId ?? session?.user?.id);

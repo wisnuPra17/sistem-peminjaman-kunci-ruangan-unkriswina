@@ -14,12 +14,12 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: 'Sistem Peminjaman Kunci Ruangan Kampus | UNKRISWINA Sumba',
+  title: "Sistem Peminjaman Kunci Ruangan Kampus | Unkriswina Sumba",
   description:
-    'Aplikasi Sistem Informasi Peminjaman dan Pengembalian Kunci Ruangan Kampus Universitas Kristen Wira Wacana Sumba.',
-    icons : {
-      icon : '/src/app/icon.png', 
-    }
+    "Aplikasi Sistem Informasi Peminjaman dan Pengembalian Kunci Ruangan Kampus Universitas Kristen Wira Wacana Sumba.",
+  icons: {
+    icon: "/public/images/icon.png",
+  },
 };
 
 export default function RootLayout({ children }) {
