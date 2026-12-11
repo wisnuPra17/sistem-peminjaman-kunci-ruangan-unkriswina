@@ -1,4 +1,6 @@
 export const authConfig = {
+  secret: process.env.AUTH_SECRET,
+  trustHost: true,
   pages: {
     signIn: "/login",
   },
@@ -29,5 +31,5 @@ export const authConfig = {
       return session;
     },
   },
-  providers: [], // Dikosongkan agar Prisma & bcrypt tidak terbawa ke Edge Middleware
+  providers: [],
 };
